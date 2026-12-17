@@ -80,3 +80,89 @@ tk.Button(buttons, text="Submit", width=12, command=submit).grid(row=0, column=0
 tk.Button(buttons, text="Clear", width=12, command=clear).grid(row=0, column=1, padx=8)
 root.mainloop()
 
+
+
+
+9 ###############
+
+# i) To design a program for starting a thread in Python
+
+# Code-
+
+import threading
+
+def print_numbers(name):
+for i in range(1, 4):
+print(name, "-", i)
+t1 = threading.Thread(target=print_numbers, args=("Thread-1",))
+t2 = threading.Thread(target=print_numbers, args=("Thread-2",))
+t1.start()
+t2.start()
+t1.join()
+t2.join()
+print("Main thread completed")
+
+
+# ii) To illustrate the concept of Synchronization in Python
+
+# Code
+
+import threading
+
+counter = 0
+lock = threading.Lock()
+def increase():
+global counter
+for i in range(10000):
+with lock:
+counter += 1
+t1 = threading.Thread(target=increase)
+t2 = threading.Thread(target=increase)
+t1.start()
+t2.start()
+t1.join()
+t2.join()
+print("Final counter value:", counter)
+
+
+# iii)  To create a multithreaded Priority Queue in Python
+
+# Code
+
+import threading
+from queue import PriorityQueue
+
+pq = PriorityQueue()
+
+def add_tasks(tasks):
+    for item in tasks:
+        pq.put(item)
+
+def process_tasks():
+    while not pq.empty():
+        priority, task = pq.get()
+        print("Priority:", priority, "Task:", task)
+        pq.task_done()
+
+t1 = threading.Thread(
+    target=add_tasks,
+    args=([(2, "Write report"), (4, "Check email")],)
+)
+
+t2 = threading.Thread(
+    target=add_tasks,
+    args=([(1, "Submit assignment"), (3, "Attend meeting")],)
+)
+
+t1.start()
+t2.start()
+
+t1.join()
+t2.join()
+
+t3 = threading.Thread(target=process_tasks)
+
+t3.start()
+t3.join()
+
+
