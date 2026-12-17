@@ -83,6 +83,127 @@ root.mainloop()
 
 
 
+
+9 #############
+
+# i) To connect to a SQLite database, create an employees table, insert records (name, department, salary), update an employee's salary by name, and display the updated record.
+
+# Code -
+
+import sqlite3
+
+# Connect to SQLite database
+conn = sqlite3.connect("company.db")
+cur = conn.cursor()
+
+# Recreate employees table
+cur.execute("DROP TABLE IF EXISTS employees")
+
+cur.execute("""
+    CREATE TABLE employees (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        department TEXT NOT NULL,
+        salary REAL NOT NULL
+    )
+""")
+
+# Insert employee records
+emp_records = [
+    ("Amit Sharma", "IT", 55000),
+    ("Neha Patil", "HR", 48000),
+    ("Rohan Verma", "Finance", 62000),
+    ("Priya Nair", "Marketing", 51000)
+]
+
+cur.executemany(
+    "INSERT INTO employees (name, department, salary) VALUES (?, ?, ?)",
+    emp_records
+)
+
+conn.commit()
+
+# Update employee salary
+target_name = "Neha Patil"
+new_salary = 54000
+
+cur.execute(
+    "UPDATE employees SET salary = ? WHERE name = ?",
+    (new_salary, target_name)
+)
+
+conn.commit()
+
+# Display updated employee record
+cur.execute(
+    "SELECT id, name, department, salary FROM employees WHERE name = ?",
+    (target_name,)
+)
+
+row = cur.fetchone()
+
+print("Updated Employee Record:")
+print(f"ID: {row[0]} | Name: {row[1]} | Dept: {row[2]} | Salary: {row[3]}")
+
+conn.close()
+
+
+
+# ii) To connect to a SQLite database, update a specific student's age based on their name, and display the updated table contents.
+
+# Code -
+
+import sqlite3
+
+# Connect to SQLite database
+conn = sqlite3.connect("college.db")
+cur = conn.cursor()
+
+# Recreate students table with sample records
+cur.execute("DROP TABLE IF EXISTS students")
+cur.execute("""
+    CREATE TABLE students (
+        roll_no INTEGER PRIMARY KEY,
+        name TEXT NOT NULL,
+        age INTEGER NOT NULL,
+        course TEXT NOT NULL
+    )
+""")
+
+students_data = [
+    (101, "Aarav Mehta", 21, "FYMCA"),
+    (102, "Sneha Kulkarni", 22, "FYMCA"),
+    (103, "Vikram Joshi", 20, "FYMCA"),
+    (104, "Diya Deshmukh", 21, "FYMCA")
+]
+cur.executemany(
+    "INSERT INTO students (roll_no, name, age, course) VALUES (?, ?, ?, ?)",
+    students_data
+)
+conn.commit()
+
+# Update a specific student's age based on name
+student_name = "Vikram Joshi"
+updated_age = 22
+cur.execute(
+    "UPDATE students SET age = ? WHERE name = ?",
+    (updated_age, student_name)
+)
+conn.commit()
+
+# Display all records from the updated students table
+print(f"Updated age of '{student_name}' to {updated_age}.\n")
+print("Updated Students Table Contents:")
+cur.execute("SELECT roll_no, name, age, course FROM students")
+for r in cur.fetchall():
+    print(f"Roll: {r[0]} | Name: {r[1]:<15} | Age: {r[2]} | Course: {r[3]}")
+
+conn.close()
+
+
+
+
+
 10 ###############
 
 # i) To design a program for starting a thread in Python
