@@ -505,4 +505,131 @@ for item in lst:
 
 print("Number of elements before tuple:", count)
 
+4###############################################
+
+# i) To check whether a string is a palindrome or not using function recursion
+
+# Code-
+
+def is_palindrome(s):
+    if len(s) <= 1:
+        return True
+    if s[0] != s[-1]:
+        return False
+    return is_palindrome(s[1:-1])
+
+
+text = input("Enter a string: ")
+word = text.lower()
+
+if is_palindrome(word):
+    print(text, "is a palindrome")
+else:
+    print(text, "is not a palindrome")
+
+
+
+# ii) To find Fibonacci series using recursion
+
+# Code-
+
+def fibonacci(n):
+    if n <= 1:
+        return n
+    return fibonacci(n - 1) + fibonacci(n - 2)
+
+
+terms = int(input("Enter number of terms: "))
+
+for i in range(terms):
+    print(fibonacci(i), end=" ")
+
+
+# iii) To find the binary equivalent of a number using recursion
+
+# Code-
+
+def binary(n):
+    if n < 2:
+        return str(n)
+    return binary(n // 2) + str(n % 2)
+
+
+num = int(input("Enter a non-negative number: "))
+
+if num < 0:
+    print("Please enter a non-negative number")
+else:
+    print("Binary equivalent:", binary(num))
+
+
+
+# iv) To use lambda functions on a list to generate filtered, mapped and reduced results
+
+# Code-
+
+from functools import reduce
+
+numbers = [27, 22, 13, 19, 15, 8]
+
+filtered_list = list(filter(lambda x: x % 2 == 0, numbers))
+mapped_list = list(map(lambda x: x * x, numbers))
+reduced_result = reduce(lambda x, y: x + y, numbers)
+
+print("Original list:", numbers)
+print("Filtered list:", filtered_list)
+print("Mapped list:", mapped_list)
+print("Reduced result:", reduced_result)
+
+
+
+# v) To convert the temperature in Celsius to Fahrenheit in a list using anonymous function
+
+# Code-
+
+celsius = [15, 27, 45, 37]
+
+fahrenheit = list(map(lambda c: c * 9 / 5 + 32, celsius))
+
+print("Celsius:", celsius)
+print("Fahrenheit:", fahrenheit)
+
+
+# vi) To create a Python module and access its functions by importing it into another file (Calculator program)
+
+# Code-
+
+# File 1: calculator.py
+
+def add(a, b):
+    return a + b
+
+
+def subtract(a, b):
+    return a - b
+
+
+def multiply(a, b):
+    return a * b
+
+
+def divide(a, b):
+    return a / b
+
+
+# File 2: main.py
+
+import calculator
+
+a = float(input("Enter first number: "))
+b = float(input("Enter second number: "))
+
+print("Addition:", calculator.add(a, b))
+print("Subtraction:", calculator.subtract(a, b))
+print("Multiplication:", calculator.multiply(a, b))
+
+if b != 0:
+    print("Division:", calculator.divide(a, b))
+else:
+    print("Division: Not possible")
 
