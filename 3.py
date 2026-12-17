@@ -83,7 +83,7 @@ root.mainloop()
 
 
 
-9 ###############
+10 ###############
 
 # i) To design a program for starting a thread in Python
 
