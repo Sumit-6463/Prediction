@@ -1029,24 +1029,3 @@ Global Interpreter Lock. In standard CPython builds, it limits simultaneous exec
 19. **What is a Frame?** – A container used to group widgets.
 20. **What is a thread?** – A unit of execution within a process.
 
-## How to explain any practical in the viva
-
-Use this simple order:
-
-1. **Aim:** What the program is designed to do.
-2. **Concept:** Which Python topic is used.
-3. **Logic:** Explain the main steps.
-4. **Functions:** Explain important methods or keywords.
-5. **Output:** Tell what result the program produces.
-
-Example – Stack program:
-
-“This program implements a stack using a Python list. A stack follows LIFO, which means Last In, First Out. I use `append()` to insert an element and `pop()` to remove the top element.”
-
-## Final revision advice
-
-- Learn the definition of each topic in one or two sentences.
-- Practise explaining your own code, especially the purpose of important lines.
-- Revise differences: list vs tuple, stack vs queue, `start()` vs `join()`, `pack()` vs `grid()`, and `read()` vs `readline()`.
-- For Tkinter, remember: **Window = main application area; Frame = container; Label = displays text; Entry = accepts input; Button = performs an action.**
-- Practicals 7 and 9 are included as File Handling and Tkinter. If your college's exact practical sheet uses different subtopics, add those specific questions too.
