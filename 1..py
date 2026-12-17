@@ -99,4 +99,155 @@ print(f"The sum is: {result}")
 
 
 
-Hello
+
+1.  To find all the prime numbers in the interval 0 to 100 
+
+for num in range(2, 101):
+prime = True
+
+for i in range(2, int(num ** 0.5) + 1):
+if num % i == 0:
+prime = False
+break
+
+if prime:
+print(num, end=" ")
+
+
+2.  To check if the given number is Armstrong no or not 
+
+num = int(input("Enter a number: "))
+temp = num
+digits = len(str(num))
+sum = 0
+
+while temp > 0:
+   digit = temp % 10
+   sum += digit ** digits
+   temp //= 10
+
+
+if sum == num:
+   print("Armstrong Number")
+else:
+   print("Not an Armstrong Number")
+
+
+3.  To check if the given char is vowel or consonant 
+
+ch = input("Enter a character: ")
+
+if ch.lower() in "aeiou":
+   print("Vowel")
+else:
+   print("Consonant")
+
+
+4.  Write a  Program to Take in the Marks of 3 Subjects and Display the Grade 
+
+m1 = float(input("Enter marks of subject 1: "))
+m2 = float(input("Enter marks of subject 2: "))
+m3 = float(input("Enter marks of subject 3: "))
+
+percentage = (m1 + m2 + m3) / 3
+
+if percentage >= 90:
+   grade = "A"
+elif percentage >= 80:
+   grade = "B"
+elif percentage >= 70:
+   grade = "C"
+elif percentage >= 60:
+   grade = "D"
+else:
+   grade = "F"
+
+print("Percentage:", round(percentage,2))
+print("Grade:", grade)
+
+
+5.  To add two matrices 
+
+a = [[5, -1], [2, 9]]
+b = [[2, 8], [7, -2]]
+
+result = [[0, 0], [0, 0]]
+
+for i in range(2):
+   for j in range(2):
+       result[i][j] = a[i][j] + b[i][j]
+
+print("Result:")
+for row in result:
+   print(row)
+
+
+6.  To convert a month's name to a number of days. 
+
+month = input("Enter month name: ").lower()
+
+if month in ["january", "march", "may", "july", "august", "october", "december"]:
+   days = 31
+elif month in ["april", "june", "september", "november"]:
+   days = 30
+elif month == "february":
+   days = 28
+else:
+   days = 0
+
+if days:
+   print("Number of days:", days)
+else:
+   print("Invalid month")
+
+
+7.  To check the validity of password input by users
+
+           Validation: 
+          * At least 1 letter between [a-z] and 1 letter between [A-Z]. 
+          * At least 1 number between [0-9].
+          * At least 1 character from [$#@].
+          * Minimum length 6 characters.
+          * Maximum length 16 characters. 
+
+password = input("Enter password: ")
+
+lower = upper = digit = special = False
+
+for ch in password:
+   if ch.islower():
+       lower = True
+   elif ch.isupper():
+       upper = True
+   elif ch.isdigit():
+       digit = True
+   elif ch in "$#@":
+       special = True
+
+
+if 6 <= len(password) <= 16 and lower and upper and digit and special:
+   print("Valid Password")
+else:
+   print("Invalid Password")
+
+
+8.   To check if a number is palindrome or not 
+
+num = int(input("Enter a number: "))
+temp = num
+reverse = 0
+
+while temp > 0:
+   digit = temp % 10
+   reverse = reverse * 10 + digit
+   temp //= 10
+
+if num == reverse:
+   print("Palindrome Number")
+else:
+   print("Not a Palindrome Number")
+
+
+
+
+1. 
