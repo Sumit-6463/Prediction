@@ -92,14 +92,18 @@ root.mainloop()
 import threading
 
 def print_numbers(name):
-for i in range(1, 4):
-print(name, "-", i)
+    for i in range(1, 4):
+        print(name, "-", i)
+
 t1 = threading.Thread(target=print_numbers, args=("Thread-1",))
 t2 = threading.Thread(target=print_numbers, args=("Thread-2",))
+
 t1.start()
 t2.start()
+
 t1.join()
 t2.join()
+
 print("Main thread completed")
 
 
@@ -111,17 +115,22 @@ import threading
 
 counter = 0
 lock = threading.Lock()
+
 def increase():
-global counter
-for i in range(10000):
-with lock:
-counter += 1
+    global counter
+    for i in range(10000):
+        with lock:
+            counter += 1
+
 t1 = threading.Thread(target=increase)
 t2 = threading.Thread(target=increase)
+
 t1.start()
 t2.start()
+
 t1.join()
 t2.join()
+
 print("Final counter value:", counter)
 
 
